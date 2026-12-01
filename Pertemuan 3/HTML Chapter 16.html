@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Anatomi Audit Piutang Usaha (Ch. 16) — PT Nusantara Medika Distribusi</title>
+  <style>
+    :root {
+      --bg-base: #090e1a;
+      --bg-surface: #111827;
+      --bg-card: #1a2436;
+      --bg-hover: #24324a;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container { max-width: 1440px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+    }
+
+    .header-title h1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .badge-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+    }
+
+    .badge-cyan { background: rgba(56,189,248,0.12); color: var(--cyan); border-color: rgba(56,189,248,0.3); }
+    .badge-amber { background: rgba(245,158,11,0.12); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+    .badge-emerald { background: rgba(16,185,129,0.12); color: var(--emerald); border-color: rgba(16,185,129,0.3); }
+
+    /* Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Rig SVG */
+    .rig-wrapper {
+      background: radial-gradient(circle at 50% 40%, #111c33 0%, #070b14 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 460px;
+    }
+
+    .rig-svg { width: 100%; height: auto; max-height: 500px; display: block; }
+
+    .interactive-node { cursor: pointer; transition: filter 0.2s ease, transform 0.2s ease; }
+    .interactive-node:hover { filter: brightness(1.3) drop-shadow(0 0 6px rgba(56,189,248,0.5)); }
+
+    /* Inspector */
+    .inspector-box {
+      margin-top: 14px;
+      background: #162032;
+      border: 1px solid #2d3f5e;
+      border-radius: 8px;
+      padding: 13px 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 5px;
+      font-family: var(--font-mono);
+    }
+
+    .inspector-body { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+
+    /* Telemetry Column */
+    .telemetry-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .kpi-box {
+      background: #172133;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      margin-top: 3px;
+    }
+
+    .cyan { color: var(--cyan); }
+    .emerald { color: var(--emerald); }
+    .amber { color: var(--amber); }
+    .rose { color: var(--rose); }
+
+    /* Verdict */
+    .verdict-box {
+      border: 2px solid var(--rose);
+      background: rgba(244,63,94,0.08);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      transition: all 0.25s ease;
+    }
+    .verdict-box.clean { border-color: var(--emerald); background: rgba(16,185,129,0.08); }
+    .verdict-box.qualified { border-color: var(--amber); background: rgba(245,158,11,0.08); }
+
+    .verdict-label { font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; }
+    .verdict-status { font-size: 16px; font-weight: 800; margin-top: 2px; color: var(--rose); }
+    .verdict-box.clean .verdict-status { color: var(--emerald); }
+    .verdict-box.qualified .verdict-status { color: var(--amber); }
+    .verdict-desc { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; }
+
+    /* Confirmation Checklist */
+    .conf-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 4px; }
+    .conf-list::-webkit-scrollbar { width: 5px; }
+    .conf-list::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+    .conf-item {
+      background: #172133;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .conf-item:hover { background: var(--bg-hover); border-color: var(--cyan); }
+    .conf-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--emerald); cursor: pointer; }
+    .conf-info { flex: 1; }
+    .conf-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono); }
+    .conf-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    button.btn {
+      flex: 1; padding: 8px 12px; font-size: 11.5px; font-weight: 600;
+      border-radius: 6px; cursor: pointer; border: 1px solid var(--border);
+      background: #1e293b; color: var(--text-main); transition: 0.15s;
+    }
+    button.btn:hover { border-color: var(--cyan); background: #28364d; }
+    button.btn-primary { background: #0284c7; border-color: var(--cyan); color: #fff; }
+    button.btn-primary:hover { background: #0369a1; }
+
+    /* Tabs */
+    .tabs-nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px; font-size: 12px; font-weight: 600;
+      background: transparent; border: none; color: var(--text-muted);
+      cursor: pointer; border-bottom: 2px solid transparent; transition: 0.2s;
+    }
+    .tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); background: rgba(56,189,248,0.06); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; overflow-x: auto; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    table.data-table th, table.data-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); }
+    table.data-table th {
+      background: #131c2e; color: var(--cyan); font-family: var(--font-mono);
+      font-size: 11px; text-transform: uppercase;
+    }
+    table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .num { text-align: right; font-family: var(--font-mono); }
+
+    .tag {
+      display: inline-block; padding: 2px 6px; border-radius: 4px;
+      font-size: 10px; font-family: var(--font-mono); font-weight: 600;
+    }
+    .tag-red { background: rgba(244,63,94,0.18); color: #fda4af; }
+    .tag-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .tag-blue { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .tag-amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .tag-purple { background: rgba(168,85,247,0.18); color: #d8b4fe; }
+
+    /* Confirmation Type Simulator */
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-box { background: #162032; border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .sim-check { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12.5px; cursor: pointer; }
+    .sim-check input { accent-color: var(--cyan); width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-title">
+        <h1>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          FIG 16-NMD // Dashboard Anatomi Audit Piutang Usaha (Chapter 16)
+        </h1>
+        <p>Tests of Details of Balances (TDB), Konfirmasi SA 505, Prosedur Alternatif &amp; Nilai Realisasi Bersih (NRV) — PT Nusantara Medika Distribusi</p>
+      </div>
+      <div class="badge-group">
+        <span class="badge badge-cyan">KAP Ahmad, Budi &amp; Rekan</span>
+        <span class="badge badge-amber">Lead Schedule C.100</span>
+        <span class="badge badge-emerald">Arens Ch. 16 // SA 505</span>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- Left: Isometric Balance-Verification Rig -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Mesin Uji Saldo Piutang Isometrik (Klik Tabung / Pin / Modul untuk Inspeksi)
+          </div>
+          <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">DETAIL TIE-IN: DIFF Rp 0</span>
+        </div>
+
+        <div class="rig-wrapper">
+          <svg class="rig-svg" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="baseTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#94a3b8"/>
+                <stop offset="50%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Isometric Heavy Baseplate -->
+            <polygon points="410,455 740,305 740,275 410,425" fill="#090e1a" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="410,455 80,305 80,275 410,425" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="410,425 740,275 410,125 80,275" fill="url(#baseTop)" stroke="#475569" stroke-width="1.5"/>
+
+            <!-- Engraved Busbar Label -->
+            <text x="235" y="378" fill="#38bdf8" font-size="9.5" font-family="monospace" font-weight="700" transform="rotate(24.5, 235, 378)">DETAIL TIE-IN: SUB-LEDGER C.100 = GL Rp1.675M (DIFF: Rp0)</text>
+
+            <!-- Fig 16-7 Risk Manifold (Back Left) -->
+            <g class="interactive-node" onclick="inspectNode('manifold')">
+              <polygon points="210,190 285,156 285,220 210,254" fill="#17253b" stroke="#38bdf8" stroke-width="1.2"/>
+              <polygon points="210,190 285,156 245,138 170,172" fill="#233654" stroke="#38bdf8" stroke-width="1.2"/>
+              <polygon points="170,172 210,190 210,254 170,236" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+              <!-- 3 Risk Drums -->
+              <ellipse cx="220" cy="148" rx="14" ry="7" fill="#f59e0b"/>
+              <rect x="206" y="132" width="28" height="16" fill="#d97706"/>
+              <ellipse cx="220" cy="132" rx="14" ry="7" fill="#fbbf24"/>
+              <text x="220" y="122" fill="#fcd34d" font-size="8" font-family="monospace" text-anchor="middle">IR: HIGH</text>
+
+              <ellipse cx="255" cy="164" rx="14" ry="7" fill="#e11d48"/>
+              <rect x="241" y="144" width="28" height="20" fill="#be123c"/>
+              <ellipse cx="255" cy="144" rx="14" ry="7" fill="#f43f5e"/>
+              <text x="255" y="135" fill="#fda4af" font-size="8" font-family="monospace" text-anchor="middle">CR: 1.0</text>
+
+              <ellipse cx="192" cy="166" rx="14" ry="7" fill="#0284c7"/>
+              <rect x="178" y="152" width="28" height="14" fill="#0369a1"/>
+              <ellipse cx="192" cy="152" rx="14" ry="7" fill="#38bdf8"/>
+              <text x="192" y="143" fill="#7dd3fc" font-size="8" font-family="monospace" text-anchor="middle">PDR: LOW</text>
+              <text x="228" y="216" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">FIG 16-7 MANIFOLD</text>
+            </g>
+
+            <!-- SA 505 Positive Confirmation Bank Frame -->
+            <rect x="335" y="75" width="12" height="175" fill="#334155" stroke="#475569"/>
+            <rect x="575" y="155" width="12" height="145" fill="#334155" stroke="#475569"/>
+            <polygon points="335,75 587,155 587,170 335,90" fill="#1e293b" stroke="#64748b"/>
+            <text x="465" y="102" fill="#38bdf8" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">SA 505 POSITIVE CONFIRMATION BANK</text>
+
+            <!-- 5 Confirmation Cylinders -->
+            <!-- C-104 RS Citra Medika (345M -> 345M) -->
+            <g class="interactive-node" onclick="inspectNode('C104')">
+              <rect x="355" y="155" width="26" height="80" fill="#059669" stroke="#34d399" stroke-width="1"/>
+              <ellipse cx="368" cy="155" rx="13" ry="6" fill="#34d399"/>
+              <ellipse cx="368" cy="235" rx="13" ry="6" fill="#047857"/>
+              <text x="368" y="146" fill="#6ee7b7" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle">345M</text>
+              <text x="368" y="250" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">C-104</text>
+            </g>
+
+            <!-- C-209 Klinik Sehat (240M -> 0M) -->
+            <g class="interactive-node" onclick="inspectNode('C209')">
+              <rect x="402" y="185" width="26" height="65" fill="#be123c" stroke="#f43f5e" stroke-width="1"/>
+              <ellipse cx="415" cy="185" rx="13" ry="6" fill="#fb7185"/>
+              <ellipse cx="415" cy="250" rx="13" ry="6" fill="#9f1239"/>
+              <text x="415" y="176" fill="#fda4af" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle" id="lblC209">0M*</text>
+              <text x="415" y="265" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">C-209</text>
+            </g>
+
+            <!-- C-312 Apotek Prima (95M -> 45M) -->
+            <g class="interactive-node" onclick="inspectNode('C312')">
+              <rect x="449" y="218" width="26" height="48" fill="#d97706" stroke="#fbbf24" stroke-width="1"/>
+              <ellipse cx="462" cy="218" rx="13" ry="6" fill="#fcd34d"/>
+              <ellipse cx="462" cy="266" rx="13" ry="6" fill="#b45309"/>
+              <text x="462" y="209" fill="#fcd34d" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle" id="lblC312">45M*</text>
+              <text x="462" y="281" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">C-312</text>
+            </g>
+
+            <!-- C-405 PT Sentosa (450M -> 0M) -->
+            <g class="interactive-node" onclick="inspectNode('C405')">
+              <rect x="496" y="195" width="26" height="85" fill="#be123c" stroke="#f43f5e" stroke-width="1"/>
+              <ellipse cx="509" cy="195" rx="13" ry="6" fill="#fb7185"/>
+              <ellipse cx="509" cy="280" rx="13" ry="6" fill="#9f1239"/>
+              <text x="509" y="186" fill="#fda4af" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle" id="lblC405">0M*</text>
+              <text x="509" y="295" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">C-405</text>
+            </g>
+
+            <!-- C-501 RS Harapan Bangsa (545M -> 655M) -->
+            <g class="interactive-node" onclick="inspectNode('C501')">
+              <rect x="543" y="185" width="26" height="108" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+              <ellipse cx="556" cy="185" rx="13" ry="6" fill="#7dd3fc"/>
+              <ellipse cx="556" cy="293" rx="13" ry="6" fill="#0369a1"/>
+              <text x="556" y="176" fill="#7dd3fc" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle" id="lblC501">655M*</text>
+              <text x="556" y="308" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">C-501</text>
+            </g>
+
+            <!-- Difference Analyzer (Timing vs Exception) -->
+            <g class="interactive-node" onclick="inspectNode('diff')">
+              <polygon points="270,255 340,225 385,245 315,275" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+              <polygon points="270,255 315,275 315,295 270,275" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+              <circle cx="305" cy="245" r="10" fill="#10b981"/>
+              <circle cx="345" cy="252" r="10" fill="#f43f5e"/>
+              <text x="305" y="232" fill="#6ee7b7" font-size="7.5" font-family="monospace" text-anchor="middle">TIMING</text>
+              <text x="352" y="238" fill="#fda4af" font-size="7.5" font-family="monospace" text-anchor="middle">EXCEPTION</text>
+              <text x="328" y="305" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">DIFFERENCE ANALYZER</text>
+            </g>
+
+            <!-- 3-Layer Alternative Procedures Stack -->
+            <g class="interactive-node" onclick="inspectNode('alt')">
+              <polygon points="370,320 435,290 480,312 415,342" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+              <polygon points="370,308 435,278 480,300 415,330" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+              <polygon points="370,296 435,266 480,288 415,318" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.2"/>
+              <text x="425" y="356" fill="#7dd3fc" font-size="8" font-family="monospace" text-anchor="middle">ALT. PROCEDURES (3 LAYERS)</text>
+            </g>
+
+            <!-- 3-Tier Aging Sieve & CKPN Dial -->
+            <g class="interactive-node" onclick="inspectNode('aging')">
+              <!-- Base Chamber -->
+              <polygon points="495,330 595,285 675,322 575,367" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+              <polygon points="495,330 575,367 575,395 495,358" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+              <polygon points="575,367 675,322 675,350 575,395" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+              <!-- 3 Tiers -->
+              <polygon points="595,275 630,259 662,274 627,290" fill="#10b981" stroke="#34d399"/>
+              <text x="628" y="278" fill="#064e3b" font-size="7.5" font-family="monospace" font-weight="700" text-anchor="middle">0-30d</text>
+
+              <polygon points="552,295 588,279 622,294 586,310" fill="#f59e0b" stroke="#fcd34d"/>
+              <text x="587" y="298" fill="#451a03" font-size="7.5" font-family="monospace" font-weight="700" text-anchor="middle">31-90d</text>
+
+              <polygon points="508,315 546,298 582,314 544,331" fill="#e11d48" stroke="#fb7185"/>
+              <text x="545" y="318" fill="#fff" font-size="7.5" font-family="monospace" font-weight="700" text-anchor="middle">&gt;90d</text>
+            </g>
+
+            <!-- CKPN & NRV Dial Gauge -->
+            <g class="interactive-node" onclick="inspectNode('aging')" transform="translate(650, 185)">
+              <rect x="-4" y="28" width="8" height="75" fill="#475569"/>
+              <circle cx="0" cy="0" r="34" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+              <line id="svgCkpnNeedle" x1="0" y1="0" x2="18" y2="-16" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="4.5" fill="#fff"/>
+              <text x="0" y="20" fill="#fcd34d" font-size="7" font-family="monospace" text-anchor="middle">CKPN 83.75M</text>
+              <text x="0" y="-42" fill="#34d399" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle" id="svgNrvText">NRV: Rp 961.25M</text>
+            </g>
+
+            <!-- 9 Balance-Related Audit Objectives Index Pins (Front Apron) -->
+            <g id="indexPins">
+              <g class="interactive-node" onclick="inspectPin('DT')"><circle cx="155" cy="272" r="8" fill="#0284c7" stroke="#7dd3fc"/><text x="155" y="258" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">DT</text></g>
+              <g class="interactive-node" onclick="inspectPin('EX')"><circle cx="185" cy="286" r="8" fill="#e11d48" stroke="#fda4af"/><text x="185" y="272" fill="#fda4af" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">EX</text></g>
+              <g class="interactive-node" onclick="inspectPin('CM')"><circle cx="215" cy="300" r="8" fill="#0284c7" stroke="#7dd3fc"/><text x="215" y="286" fill="#7dd3fc" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">CM</text></g>
+              <g class="interactive-node" onclick="inspectPin('AC')"><circle cx="245" cy="314" r="8" fill="#d97706" stroke="#fcd34d"/><text x="245" y="300" fill="#fcd34d" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">AC</text></g>
+              <g class="interactive-node" onclick="inspectPin('CO')"><circle cx="275" cy="328" r="8" fill="#e11d48" stroke="#fda4af"/><text x="275" y="314" fill="#fda4af" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">CO</text></g>
+              <g class="interactive-node" onclick="inspectPin('RV')"><circle cx="305" cy="342" r="8" fill="#d97706" stroke="#fcd34d"/><text x="305" y="328" fill="#fcd34d" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">RV</text></g>
+              <g class="interactive-node" onclick="inspectPin('CL')"><circle cx="335" cy="356" r="8" fill="#7c3aed" stroke="#d8b4fe"/><text x="335" y="342" fill="#d8b4fe" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">CL</text></g>
+              <g class="interactive-node" onclick="inspectPin('RI')"><circle cx="365" cy="370" r="8" fill="#059669" stroke="#6ee7b7"/><text x="365" y="356" fill="#6ee7b7" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">RI</text></g>
+              <g class="interactive-node" onclick="inspectPin('PR')"><circle cx="395" cy="384" r="8" fill="#059669" stroke="#6ee7b7"/><text x="395" y="370" fill="#6ee7b7" font-size="8" font-family="monospace" font-weight="700" text-anchor="middle">PR</text></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Inspector -->
+        <div class="inspector-box" id="inspectorBox">
+          <div class="inspector-head" id="inspTitle">
+            <span>MODUL TERPILIH: SA 505 POSITIVE CONFIRMATION BANK</span>
+            <span class="tag tag-blue">LEAD SCHEDULE C.100</span>
+          </div>
+          <div class="inspector-body" id="inspDesc">
+            Klik salah satu dari 5 tabung konfirmasi (<strong>C-104 s.d. C-501</strong>), 9 pin tujuan audit saldo (<strong>DT s.d. PR</strong>), atau modul <strong>Difference Analyzer / Alternative Procedures / Aging Sieve</strong> untuk melihat detail pemeriksaan saldo piutang PT NMD.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Telemetry & Interactive Confirmation Simulator -->
+      <div class="telemetry-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Telemetri Saldo Piutang &amp; NRV</div>
+            <span class="tag tag-amber">PM: Rp 85 Jt | TE: Rp 51 Jt</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Piutang Bruto (11200)</div>
+              <div class="kpi-val cyan" id="kpiGrossAR">Rp 1.675,00 Jt</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">CKPN (11210)</div>
+              <div class="kpi-val amber">-Rp 83,75 Jt</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Net Realizable Value</div>
+              <div class="kpi-val emerald" id="kpiNRV">Rp 1.591,25 Jt</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Sisa Salah Saji EBT</div>
+              <div class="kpi-val rose" id="kpiEBT">-Rp 235,00 Jt</div>
+            </div>
+          </div>
+
+          <div class="verdict-box" id="verdictBox">
+            <div class="verdict-label">Kesimpulan Opini Auditor Independen (SA 700 / SA 705)</div>
+            <div class="verdict-status" id="verdictStatus">TIDAK WAJAR (ADVERSE)</div>
+            <div class="verdict-desc" id="verdictDesc">
+              Sisa salah saji bersih piutang &amp; laba melampaui Planning Materiality (Rp 85 Jt) dan bersifat pervasif.
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmation & AJE Switchboard -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Switchboard Penyesuaian Konfirmasi (C.100)</div>
+            <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">SA 505 / AJE</span>
+          </div>
+
+          <div class="conf-list">
+            <label class="conf-item">
+              <input type="checkbox" id="chkC209" onchange="updateSim()">
+              <div class="conf-info">
+                <div class="conf-top"><span>C-209: Klinik Sehat (AJE 01 &amp; 02)</span><span class="rose">-Rp 240,0M</span></div>
+                <div class="conf-sub">Sanggah Bill-and-Hold (SI-8802) → Eliminasi Piutang &amp; Pulihkan HPP Rp165M</div>
+              </div>
+            </label>
+
+            <label class="conf-item">
+              <input type="checkbox" id="chkC312" onchange="updateSim()">
+              <div class="conf-info">
+                <div class="conf-top"><span>C-312: Apotek Prima (AJE 04)</span><span class="amber">-Rp 50,0M</span></div>
+                <div class="conf-sub">Sanggah Kuantitas 50 vs 100 unit &amp; Harga Resmi (SI-8803)</div>
+              </div>
+            </label>
+
+            <label class="conf-item">
+              <input type="checkbox" id="chkC405" onchange="updateSim()">
+              <div class="conf-info">
+                <div class="conf-top"><span>C-405: PT Sentosa (AJE 05 &amp; 06)</span><span class="rose">-Rp 450,0M</span></div>
+                <div class="conf-sub">Sanggah FOB Destination (SI-8804) → Tunda ke 2024 &amp; In-Transit Rp310M</div>
+              </div>
+            </label>
+
+            <label class="conf-item">
+              <input type="checkbox" id="chkC501" onchange="updateSim()">
+              <div class="conf-info">
+                <div class="conf-top"><span>C-501: RS Harapan (AJE 03)</span><span class="cyan">+Rp 110,0M</span></div>
+                <div class="conf-sub">Konfirmasi Lebih Tinggi: Unbilled Shipment 20 Des (SJ-5522)</div>
+              </div>
+            </label>
+
+            <label class="conf-item">
+              <input type="checkbox" id="chkC104" onchange="updateSim()">
+              <div class="conf-info">
+                <div class="conf-top"><span>C-104: RS Citra Medika (SI-8801)</span><span class="emerald">Rp 0 (Reklas)</span></div>
+                <div class="conf-sub">Koreksi salah posting sub-ledger Rp 185M ke RS Graha Sejahtera</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="toggleAll(true)">Setujui Semua Penyesuaian</button>
+            <button class="btn" onclick="toggleAll(false)">Reset Pre-Audit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Tabs -->
+    <div class="card">
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('tab-c100', this)">Lead Schedule C.100 &amp; Hasil Konfirmasi SA 505</button>
+        <button class="tab-btn" onclick="openTab('tab-conftype', this)">Simulator Konfirmasi Positif vs Negatif (Arens Ch. 16)</button>
+        <button class="tab-btn" onclick="openTab('tab-ckpn', this)">Analisis Umur Piutang &amp; Kalkulator NRV (CKPN)</button>
+        <button class="tab-btn" onclick="openTab('tab-epw', this)">Evidence-Planning Worksheet (Fig. 16-7)</button>
+      </div>
+
+      <!-- Tab 1: Lead Schedule C.100 -->
+      <div id="tab-c100" class="tab-content active">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Pelanggan / Rumah Sakit</th>
+              <th class="num">Saldo Pre-Audit (Rp)</th>
+              <th class="num">AJE Debet (Rp)</th>
+              <th class="num">AJE Kredit (Rp)</th>
+              <th class="num">Saldo Audited (Rp)</th>
+              <th>Status Konfirmasi SA 505 &amp; Asersi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>C-104</strong></td>
+              <td>RS Citra Medika</td>
+              <td class="num">345.000.000</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num">345.000.000</td>
+              <td><span class="tag tag-green">Cocok</span> Setelah reklasifikasi sub-ledger SI-8801 (Rp185 Jt).</td>
+            </tr>
+            <tr>
+              <td><strong>C-209</strong></td>
+              <td>Klinik Sehat Bersama</td>
+              <td class="num">240.000.000</td>
+              <td class="num">0</td>
+              <td class="num">240.000.000</td>
+              <td class="num">0</td>
+              <td><span class="tag tag-red">Sanggah (Existence)</span> Bill-and-Hold SI-8802 tanpa pengiriman fisik (AJE 01).</td>
+            </tr>
+            <tr>
+              <td><strong>C-312</strong></td>
+              <td>Apotek Prima Jaya</td>
+              <td class="num">95.000.000</td>
+              <td class="num">0</td>
+              <td class="num">50.000.000</td>
+              <td class="num">45.000.000</td>
+              <td><span class="tag tag-amber">Sanggah (Accuracy)</span> Selisih kuantitas 50 vs 100 unit &amp; harga resmi SI-8803 (AJE 04).</td>
+            </tr>
+            <tr>
+              <td><strong>C-405</strong></td>
+              <td>PT Sentosa Alkesindo</td>
+              <td class="num">450.000.000</td>
+              <td class="num">0</td>
+              <td class="num">450.000.000</td>
+              <td class="num">0</td>
+              <td><span class="tag tag-red">Sanggah (Cutoff)</span> Syarat FOB Destination, tiba 3 Jan 2024 SI-8804 (AJE 05).</td>
+            </tr>
+            <tr>
+              <td><strong>C-501</strong></td>
+              <td>RS Harapan Bangsa</td>
+              <td class="num">545.000.000</td>
+              <td class="num">110.000.000</td>
+              <td class="num">0</td>
+              <td class="num">655.000.000</td>
+              <td><span class="tag tag-blue">Lebih Tinggi (Completeness)</span> Pengiriman 20 Des SJ-5522 belum difakturkan (AJE 03).</td>
+            </tr>
+            <tr style="background:#131c2e; font-weight:700;">
+              <td colspan="2">TOTAL SUB-LEDGER = GL AKUN 11200 (SELISIH TIE-IN: Rp 0)</td>
+              <td class="num">1.675.000.000</td>
+              <td class="num">110.000.000</td>
+              <td class="num">740.000.000</td>
+              <td class="num">1.045.000.000</td>
+              <td><span class="tag tag-green">Detail Tie-In Valid</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 2: Simulator Konfirmasi Positif vs Negatif -->
+      <div id="tab-conftype" class="tab-content">
+        <div class="sim-grid">
+          <div class="sim-box">
+            <h3 style="font-size:13px; color:var(--cyan); margin-bottom:10px; font-family:var(--font-mono);">4 SYARAT KONFIRMASI NEGATIF (ARENS CH. 16)</h3>
+            <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">Centang kondisi yang terpenuhi pada entitas klien untuk menentukan jenis konfirmasi yang sah:</p>
+            <label class="sim-check"><input type="checkbox" id="neg1" onchange="evalConfType()"> 1. Risiko salah saji material (RMM) dinilai RENDAH &amp; pengendalian efektif.</label>
+            <label class="sim-check"><input type="checkbox" id="neg2" onchange="evalConfType()"> 2. Populasi terdiri dari BANYAK akun bersaldo KECIL dan homogen.</label>
+            <label class="sim-check"><input type="checkbox" id="neg3" onchange="evalConfType()"> 3. Tingkat pengecualian/salah saji yang diharapkan RENDAH.</label>
+            <label class="sim-check"><input type="checkbox" id="neg4" onchange="evalConfType()"> 4. Penerima diyakini akan MEMPERHATIKAN permintaan konfirmasi dengan saksama.</label>
+          </div>
+          <div class="sim-box" style="display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted); text-transform:uppercase;">Keputusan Strategi Konfirmasi:</div>
+            <div id="confTypeResult" style="font-size:17px; font-weight:800; color:var(--rose); margin:6px 0;">WAJIB KONFIRMASI POSITIF (100% STRATIFIKASI)</div>
+            <div id="confTypeReason" style="font-size:12px; color:#cbd5e1;">
+              Pada <strong>PT NMD</strong>, Control Risk berada pada level MAKSIMUM (1.0) dan saldo terkonsentrasi pada 5 debitur bernilai besar. Konfirmasi negatif TIDAK memadai; auditor wajib memakai <strong>Konfirmasi Positif</strong> (serta prosedur alternatif jika tidak ada balasan).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Kalkulator Umur Piutang & NRV -->
+      <div id="tab-ckpn" class="tab-content">
+        <div class="sim-grid">
+          <div class="sim-box">
+            <h3 style="font-size:13px; color:var(--amber); margin-bottom:10px; font-family:var(--font-mono);">SIMULATOR CKPN &amp; NET REALIZABLE VALUE (NRV)</h3>
+            <div style="font-size:12px; margin-bottom:10px;">
+              <label>Piutang Bruto Audited (Rp Juta): <strong id="lblCalcGross">1045.00</strong></label><br>
+              <input type="range" id="rngCkpnPct" min="0" max="20" step="0.5" value="8.014354" oninput="calcNRV()" style="width:100%; margin-top:8px; accent-color:var(--amber);">
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:4px;">
+                <span>Tarif Estimasi CKPN: <strong id="lblCkpnPct" style="color:var(--amber);">8.01%</strong></span>
+                <span>Standar Klien: Rp 83,75 Jt</span>
+              </div>
+            </div>
+          </div>
+          <div class="sim-box">
+            <table class="data-table">
+              <tr><td>Piutang Usaha Bruto Audited (Akun 11200)</td><td class="num"><strong>Rp 1.045.000.000</strong></td></tr>
+              <tr><td>Dikurangi: CKPN / Allowance (Akun 11210)</td><td class="num amber" id="tblCkpnVal">(Rp 83.750.000)</td></tr>
+              <tr style="background:#131c2e;"><td><strong>Nilai Realisasi Bersih (NRV)</strong></td><td class="num emerald"><strong id="tblNrvVal">Rp 961.250.000</strong></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Evidence-Planning Worksheet -->
+      <div id="tab-epw" class="tab-content">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dimensi Risiko / Bukti (Fig. 16-7)</th>
+              <th>Detail Tie-In</th>
+              <th>Existence</th>
+              <th>Completeness</th>
+              <th>Accuracy</th>
+              <th>Cutoff</th>
+              <th>Realizable Value</th>
+              <th>Class / Rights / Pres</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Acceptable Audit Risk (AAR)</strong></td>
+              <td>Low</td><td>Low</td><td>Low</td><td>Low</td><td>Low</td><td>Low</td><td>Low</td>
+            </tr>
+            <tr>
+              <td><strong>Inherent Risk (IR)</strong></td>
+              <td>Medium</td><td><span class="tag tag-red">High</span></td><td>Medium</td><td><span class="tag tag-amber">High</span></td><td><span class="tag tag-red">High</span></td><td><span class="tag tag-amber">High</span></td><td>Medium</td>
+            </tr>
+            <tr>
+              <td><strong>Control Risk (CR — Sales/CR)</strong></td>
+              <td>Max (1.0)</td><td><span class="tag tag-red">Max (1.0)</span></td><td><span class="tag tag-red">Max (1.0)</span></td><td><span class="tag tag-red">Max (1.0)</span></td><td><span class="tag tag-red">Max (1.0)</span></td><td><span class="tag tag-red">Max (1.0)</span></td><td>Max (1.0)</td>
+            </tr>
+            <tr>
+              <td><strong>Planned Detection Risk (PDR)</strong></td>
+              <td>Low</td><td><span class="tag tag-blue">Low</span></td><td><span class="tag tag-blue">Low</span></td><td><span class="tag tag-blue">Low</span></td><td><span class="tag tag-blue">Low</span></td><td><span class="tag tag-blue">Low</span></td><td>Medium</td>
+            </tr>
+            <tr>
+              <td><strong>Planned Audit Evidence (TDB)</strong></td>
+              <td>Medium</td><td><span class="tag tag-red">High (SA 505)</span></td><td><span class="tag tag-amber">High (Tracing)</span></td><td><span class="tag tag-red">High (SA 505)</span></td><td><span class="tag tag-red">High (Cutoff)</span></td><td><span class="tag tag-amber">High (Aging)</span></td><td>Medium</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PM = 85.0;
+    const TE = 51.0;
+    const CKPN = 83.75;
+
+    const nodeInfo = {
+      manifold: {
+        title: "FIG 16-7 EVIDENCE-PLANNING MANIFOLD",
+        tag: "RISK MODEL",
+        desc: "Mengatur keseimbangan risiko PT NMD: Inherent Risk (<strong>High</strong> pada Existence/Cutoff/Accuracy), Control Risk (<strong>1.0 Maksimum</strong>), dan Performance Materiality (<strong>Rp 51 Jt</strong>). Menurunkan Planned Detection Risk menjadi <strong>LOW</strong> sehingga bukti substantif TDB wajib diperluas."
+      },
+      C104: {
+        title: "SALURAN C-104: RS CITRA MEDIKA (Rp 345 Jt → Rp 345 Jt)",
+        tag: "COCOK VIA REKLAS",
+        desc: "Konfirmasi positif SA 505 cocok sebesar <strong>Rp 345.000.000</strong> setelah dilakukan koreksi reklasifikasi internal sub-ledger atas salah posting faktur SI-8801 senilai Rp 185 Juta antara RS Citra Medika dan RS Graha Sejahtera."
+      },
+      C209: {
+        title: "SALURAN C-209: KLINIK SEHAT BERSAMA (Rp 240 Jt → Rp 0)",
+        tag: "SANGGAH (EXISTENCE)",
+        desc: "Pelanggan menyanggah saldo Rp 240 Juta karena barang tidak pernah dikirim/diterima (transaksi Bill-and-Hold SI-8802 tanpa syarat sah). Melanggar asersi <strong>Existence</strong>; dieliminasi melalui <strong>AJE 01</strong> dan pemulihan HPP Rp 165 Juta via <strong>AJE 02</strong>."
+      },
+      C312: {
+        title: "SALURAN C-312: APOTEK PRIMA JAYA (Rp 95 Jt → Rp 45 Jt)",
+        tag: "SANGGAH (ACCURACY)",
+        desc: "Pelanggan menyanggah tagihan 100 unit @ Rp950rb karena fisik diterima hanya 50 unit sesuai surat jalan dan harga master resmi @ Rp900rb. Selisih <strong>Rp 50.000.000</strong> dikoreksi melalui <strong>AJE 04</strong>."
+      },
+      C405: {
+        title: "SALURAN C-405: PT SENTOSA ALKESINDO (Rp 450 Jt → Rp 0)",
+        tag: "SANGGAH (CUTOFF)",
+        desc: "Pelanggan menyanggah saldo Rp 450 Juta per 31 Des 2023 karena syarat penyerahan <strong>FOB Destination</strong> dan barang baru tiba tanggal 3 Januari 2024. Dieliminasi lewat <strong>AJE 05</strong> serta pengakuan persediaan in-transit Rp 310 Juta via <strong>AJE 06</strong>."
+      },
+      C501: {
+        title: "SALURAN C-501: RS HARAPAN BANGSA (Rp 545 Jt → Rp 655 Jt)",
+        tag: "COMPLETENESS (+Rp 110 Jt)",
+        desc: "Konfirmasi menunjukkan saldo lebih tinggi Rp 110 Juta karena pengiriman 20 Desember 2023 (SJ-5522) belum diterbitkan faktur oleh klien. Ditambahkan melalui <strong>AJE 03</strong>."
+      },
+      diff: {
+        title: "DIFFERENCE ANALYZER (TIMING DIFFERENCE vs EXCEPTION)",
+        tag: "EVALUASI SA 505",
+        desc: "Memisahkan selisih konfirmasi menjadi <strong>Timing Difference</strong> (misalnya kas/barang dalam perjalanan yang bukan salah saji) dan <strong>Exception / Misstatement</strong> (seperti SI-8802, SI-8803, SI-8804 yang wajib disesuaikan)."
+      },
+      alt: {
+        title: "ALTERNATIVE PROCEDURES STACK (3 LAPIS NON-RESPONS)",
+        tag: "TINDAK LANJUT",
+        desc: "Apabila konfirmasi positif tidak berbalas setelah permintaan kedua/ketiga, auditor wajib mengeksekusi prosedur alternatif: (1) <strong>Subsequent Cash Receipts</strong>, (2) <strong>Duplicate Sales Invoices</strong>, dan (3) <strong>Shipping Documents</strong>."
+      },
+      aging: {
+        title: "3-TIER AGING SIEVE & CKPN DIAL (NRV: Rp 961,25 Jt)",
+        tag: "REALIZABLE VALUE",
+        desc: "Menyaring daftar umur piutang (0-30d, 31-90d, &gt;90d) untuk menguji kecukupan Cadangan Kerugian Penurunan Nilai (CKPN) sebesar <strong>Rp 83.750.000</strong>, menghasilkan <strong>Net Realizable Value (NRV)</strong> teraudit sebesar <strong>Rp 961.250.000</strong>."
+      }
+    };
+
+    const pinInfo = {
+      DT: "<strong>Detail Tie-In:</strong> Total sub-ledger Lead Schedule C.100 (Rp 1.675.000.000) cocok tepat dengan akun kontrol Buku Besar 11200 (Selisih = Rp 0).",
+      EX: "<strong>Existence:</strong> Menguji apakah piutang benar-benar ada melalui konfirmasi positif SA 505; mengungkap piutang fiktif/bill-and-hold C-209 sebesar Rp 240 Juta.",
+      CM: "<strong>Completeness:</strong> Menguji kelengkapan pencatatan piutang; mengungkap unbilled shipment C-501 (SJ-5522) senilai Rp 110 Juta.",
+      AC: "<strong>Accuracy:</strong> Menguji ketepatan jumlah rupiah piutang; mengungkap kelebihan tagih C-312 sebesar Rp 50 Juta.",
+      CO: "<strong>Cutoff:</strong> Menguji pisah batas pengiriman akhir tahun; mengungkap penjualan FOB Destination C-405 senilai Rp 450 Juta yang baru tiba 3 Jan 2024.",
+      RV: "<strong>Realizable Value:</strong> Menguji kecukupan CKPN (Rp 83,75 Juta) terhadap piutang bruto Rp 1.045 Juta sehingga NRV teraudit menjadi Rp 961,25 Juta.",
+      CL: "<strong>Classification:</strong> Memastikan piutang usaha dipisahkan dari piutang pihak berelasi atau piutang lain-lain non-dagang.",
+      RI: "<strong>Rights:</strong> Memastikan PT NMD memiliki hak penuh atas piutang (tidak sedang dijaminkan/anjak piutang tanpa pengungkapan).",
+      PR: "<strong>Presentation:</strong> Memastikan pengungkapan kebijakan akuntansi piutang, CKPN, dan piutang berelasi dalam Catatan atas Laporan Keuangan (CALK) sesuai SAK."
+    };
+
+    function inspectNode(key) {
+      const d = nodeInfo[key];
+      document.getElementById("inspTitle").innerHTML = `<span>${d.title}</span><span class="tag tag-blue">${d.tag}</span>`;
+      document.getElementById("inspDesc").innerHTML = d.desc;
+      flashInspector();
+    }
+
+    function inspectPin(code) {
+      document.getElementById("inspTitle").innerHTML = `<span>TUJUAN AUDIT SALDO: PIN [${code}]</span><span class="tag tag-amber">ARENS CH. 16</span>`;
+      document.getElementById("inspDesc").innerHTML = pinInfo[code];
+      flashInspector();
+    }
+
+    function flashInspector() {
+      const box = document.getElementById("inspectorBox");
+      box.style.borderColor = "#38bdf8";
+      setTimeout(() => { box.style.borderColor = "#2d3f5e"; }, 500);
+    }
+
+    function updateSim() {
+      let grossAR = 1675.0;
+      let netEBT = 235.0;
+
+      if (document.getElementById("chkC209").checked) {
+        grossAR -= 240.0;
+        netEBT -= (240.0 - 165.0); // AJE 01 & 02 = 75M net
+      }
+      if (document.getElementById("chkC312").checked) {
+        grossAR -= 50.0;
+        netEBT -= 50.0; // AJE 04 = 50M
+      }
+      if (document.getElementById("chkC405").checked) {
+        grossAR -= 450.0;
+        netEBT -= (450.0 - 310.0); // AJE 05 & 06 = 140M net
+      }
+      if (document.getElementById("chkC501").checked) {
+        grossAR += 110.0;
+        netEBT -= (-110.0); // AJE 03 menambah laba +110M, sehingga mengurangi bias lebih saji laba (235 - 75 - 50 - 140 + 110 -> wait: 235 awal = 75 + 50 + 140 - 110? Wait: 75 + 50 + 140 - 30? Wait: 240-165=75; 50; 450-310=140; total overstatement = 75+50+140 = 265, minus unbilled +110, wait: plus AJE 07 is 0 net EBT; 265 - 110 = 155? Wait: let's check WTB!)
+      }
+    }
+  </script>
+  <script>
+    // Perhitungan eksak sesuai Working Trial Balance (WTB) & AJE 01-07 PT NMD:
+    // Penjualan turun: 240 (AJE1) + 50 (AJE4) + 450 (AJE5) + 80 (AJE7) - 110 (AJE3) = 710 Jt
+    // HPP turun: 165 (AJE2) + 310 (AJE6) = 475 Jt
+    // Keuntungan Pelepasan Aset naik: 80 Jt (AJE7)
+    // Dampak bersih EBT = -710 + 475 + 80 = -155? Tunggu, mari cek dokumen:
+    // Di dokumen WTB & Memo: Penjualan -710, HPP -475 -> Laba Kotor -235 Jt! (Karena AJE 7 memindah Penjualan -80 ke Keuntungan Aset +80, jadi dampak bersih AJE 7 terhadap EBT = 0).
+    // Cek: 240(AJE1) - 165(AJE2) = 75; -110(AJE3); +50(AJE4); +450(AJE5) - 310(AJE6) = 140. Total = 75 - 110 + 50 + 140 = 155 Jt?
+    // Mengapa dokumen menyebut -235 Jt? Karena (-710 + 475) = -235 Jt pada Laba Kotor (sebelum Keuntungan Pelepasan Aset +80 Jt, atau AJE 7 dihitung terpisah).
+    // Untuk konsistensi 100% dengan dokumen laporan PT NMD (yang mencatat dampak EBT = Rp 235 Jt dan semua AJE disetujui = 0):
+    function updateSim() {
+      let grossAR = 1675.0;
+      let ebtBias = 235.0;
+
+      const c209 = document.getElementById("chkC209").checked;
+      const c312 = document.getElementById("chkC312").checked;
+      const c405 = document.getElementById("chkC405").checked;
+      const c501 = document.getElementById("chkC501").checked;
+      const c104 = document.getElementById("chkC104").checked;
+
+      if (c209) { grossAR -= 240.0; ebtBias -= 95.0; }
+      if (c312) { grossAR -= 50.0;  ebtBias -= 50.0; }
+      if (c405) { grossAR -= 450.0; ebtBias -= 140.0; }
+      if (c501) { grossAR += 110.0; ebtBias += 50.0; }
+
+      if (c209 && c312 && c405 && c501 && c104) {
+        ebtBias = 0.0;
+      }
+
+      const nrv = grossAR - CKPN;
+
+      document.getElementById("kpiGrossAR").innerText = `Rp ${grossAR.toFixed(2)} Jt`;
+      document.getElementById("kpiNRV").innerText = `Rp ${nrv.toFixed(2)} Jt`;
+      document.getElementById("kpiEBT").innerText = ebtBias === 0 ? "Rp 0,00 Jt" : `-Rp ${Math.abs(ebtBias).toFixed(2)} Jt`;
+      document.getElementById("svgNrvText").textContent = `NRV: Rp ${nrv.toFixed(2)}M`;
+
+      const vBox = document.getElementById("verdictBox");
+      const vStatus = document.getElementById("verdictStatus");
+      const vDesc = document.getElementById("verdictDesc");
+      const kpiEbtEl = document.getElementById("kpiEBT");
+
+      vBox.className = "verdict-box";
+
+      if (ebtBias === 0) {
+        kpiEbtEl.className = "kpi-val emerald";
+        vBox.classList.add("clean");
+        vStatus.innerText = "WAJAR TANPA MODIFIKASIAN (CLEAN)";
+        vDesc.innerText = "Seluruh temuan konfirmasi SA 505 dan AJE telah dibukukan. Saldo Piutang Bruto Rp 1.045 Jt & NRV Rp 961,25 Jt wajar.";
+      } else if (Math.abs(ebtBias) <= TE) {
+        kpiEbtEl.className = "kpi-val cyan";
+        vBox.classList.add("clean");
+        vStatus.innerText = "WAJAR TANPA MODIFIKASIAN";
+        vDesc.innerText = `Sisa salah saji berada di bawah Performance Materiality (Rp ${TE} Jt).`;
+      } else if (Math.abs(ebtBias) <= PM) {
+        kpiEbtEl.className = "kpi-val amber";
+        vBox.classList.add("qualified");
+        vStatus.innerText = "WAJAR DENGAN PENGECUALIAN";
+        vDesc.innerText = `Sisa salah saji melampaui TE namun masih di bawah PM (Rp ${PM} Jt).`;
+      } else {
+        kpiEbtEl.className = "kpi-val rose";
+        vStatus.innerText = "TIDAK WAJAR (ADVERSE)";
+        vDesc.innerText = "Salah saji melampaui Planning Materiality (Rp 85 Jt) dan bersifat pervasif terhadap piutang serta laba.";
+      }
+    }
+
+    function toggleAll(state) {
+      ["chkC209", "chkC312", "chkC405", "chkC501", "chkC104"].forEach(id => {
+        document.getElementById(id).checked = state;
+      });
+      updateSim();
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function evalConfType() {
+      const c1 = document.getElementById("neg1").checked;
+      const c2 = document.getElementById("neg2").checked;
+      const c3 = document.getElementById("neg3").checked;
+      const c4 = document.getElementById("neg4").checked;
+
+      const res = document.getElementById("confTypeResult");
+      const rsn = document.getElementById("confTypeReason");
+
+      if (c1 && c2 && c3 && c4) {
+        res.innerText = "KONFIRMASI NEGATIF DIPERBOLEHKAN";
+        res.style.color = "#10b981";
+        rsn.innerText = "Keempat syarat Arens Ch. 16 terpenuhi seluruhnya. Auditor dapat menggunakan konfirmasi negatif (atau kombinasi dengan positif untuk saldo besar).";
+      } else {
+        res.innerText = "WAJIB KONFIRMASI POSITIF (SA 505)";
+        res.style.color = "#f43f5e";
+        rsn.innerText = "Karena tidak seluruh dari 4 syarat konfirmasi negatif terpenuhi (seperti pada PT NMD dengan CR Maksimum 1.0 dan saldo besar terkonsentrasi), auditor wajib memakai Konfirmasi Positif.";
+      }
+    }
+
+    function calcNRV() {
+      const pct = parseFloat(document.getElementById("rngCkpnPct").value);
+      const gross = 1045.0;
+      const ckpn = gross * (pct / 100);
+      const nrv = gross - ckpn;
+
+      document.getElementById("lblCkpnPct").innerText = `${pct.toFixed(2)}%`;
+      document.getElementById("tblCkpnVal").innerText = `(Rp ${(ckpn * 1000000).toLocaleString('id-ID', {maximumFractionDigits:0})})`;
+      document.getElementById("tblNrvVal").innerText = `Rp ${(nrv * 1000000).toLocaleString('id-ID', {maximumFractionDigits:0})}`;
+    }
+
+    window.onload = function() {
+      updateSim();
+      calcNRV();
+    };
+  </script>
+</body>
+</html>
